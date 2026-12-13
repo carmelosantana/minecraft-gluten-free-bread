@@ -95,5 +95,17 @@ final class PluginDescriptorTest {
         assertNotNull(permissions, "permissions section is required");
         assertTrue(permissions.containsKey("glutenfreebread.admin"), "glutenfreebread.admin must be declared");
         assertTrue(permissions.containsKey("glutenfreebread.consume"), "glutenfreebread.consume must be declared");
+        assertTrue(permissions.containsKey("glutenfreebread.craft"), "glutenfreebread.craft must be declared");
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void commandLevelPermissionIsNotAdminOnly() throws IOException {
+        Map<String, Object> parsed = parse(PLUGIN_YML);
+        Map<String, Object> gfbread = (Map<String, Object>) ((Map<String, Object>) parsed.get("commands")).get("gfbread");
+        assertEquals("glutenfreebread.use", gfbread.get("permission"),
+                "help/version/list must stay available to ordinary players; admin is checked per subcommand");
+        Map<String, Object> use = (Map<String, Object>) ((Map<String, Object>) parsed.get("permissions")).get("glutenfreebread.use");
+        assertEquals(true, use.get("default"));
     }
 }

@@ -2,6 +2,19 @@
 
 All notable changes to Gluten-Free Bread are documented here.
 
+## [Unreleased]
+
+### Fixed
+
+- `glutenfreebread.craft` is now enforced: players without it get no result from the bread
+  recipes (`PrepareItemCraftEvent`) and the craft is cancelled as a backstop. The default stays
+  `true`, so existing servers behave the same.
+- `/gfbread give` drops what does not fit at the target's feet instead of discarding it, and
+  tells the sender how many were dropped.
+- `/gfbread help`, `version` and `list` work for ordinary players: the command now requires
+  the new `glutenfreebread.use` permission (default `true`); `give`, `reload` and `clear` still
+  require `glutenfreebread.admin`.
+
 ## 1.1.3 - 2026-07-20
 
 ### Fixed

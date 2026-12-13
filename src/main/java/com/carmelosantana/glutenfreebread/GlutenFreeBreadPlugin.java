@@ -3,6 +3,7 @@ package com.carmelosantana.glutenfreebread;
 import com.carmelosantana.glutenfreebread.commands.GFBreadCommand;
 import com.carmelosantana.glutenfreebread.items.GlutenFreeBreadItem;
 import com.carmelosantana.glutenfreebread.listeners.ConsumptionListener;
+import com.carmelosantana.glutenfreebread.listeners.CraftPermissionListener;
 import com.carmelosantana.glutenfreebread.listeners.ConsumptionTracker;
 import com.carmelosantana.glutenfreebread.recipes.GlutenFreeBreadRecipe;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -94,6 +95,7 @@ public class GlutenFreeBreadPlugin extends JavaPlugin {
     private void registerEventListeners() {
         getServer().getPluginManager().registerEvents(
             new ConsumptionListener(this, breadItems, consumptionTracker), this);
+        getServer().getPluginManager().registerEvents(new CraftPermissionListener(this), this);
         getLogger().info("Registered event listeners");
     }
     

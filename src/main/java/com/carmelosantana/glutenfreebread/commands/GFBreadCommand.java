@@ -161,7 +161,11 @@ public class GFBreadCommand implements CommandExecutor, TabCompleter {
         
         Player targetPlayer = (Player) target;
         ItemStack breadStack = breadItem.getItem(amount);
-        targetPlayer.getInventory().addItem(breadStack);
+        int dropped = deliver(targetPlayer, breadStack);
+        if (dropped > 0) {
+            sender.sendMessage(Component.text(dropped + " did not fit and was dropped at "
+                + (sender.equals(target) ? "your" : targetPlayer.getName() + "'s") + " feet.", NamedTextColor.YELLOW));
+        }
         
         // Send success messages
         String displayName = breadItem.getDisplayName();
@@ -184,6 +188,19 @@ public class GFBreadCommand implements CommandExecutor, TabCompleter {
         return true;
     }
     
+    /**
+     * Add the stack to the inventory and drop whatever did not fit at the player's feet.
+     * @return the number of items dropped
+     */
+    private int deliver(Player player, ItemStack stack) {
+        int dropped = 0;
+        for (ItemStack left : player.getInventory().addItem(stack).values()) {
+            player.getWorld().dropItemNaturally(player.getLocation(), left);
+            dropped += left.getAmount();
+        }
+        return dropped;
+    }
+
     /**
      * Handle the reload command
      */

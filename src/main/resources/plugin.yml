@@ -15,6 +15,9 @@ permissions:
   glutenfreebread.consume:
     description: Allows consuming gluten-free bread
     default: true
+  glutenfreebread.use:
+    description: Allows the informational /gfbread subcommands (help, version, list)
+    default: true
   glutenfreebread.admin:
     description: Allows admin commands for gluten-free bread
     default: op
@@ -23,5 +26,5 @@ commands:
   gfbread:
     description: Gluten-Free Bread plugin commands
     usage: /gfbread <help|give|reload|version|clear|list> [args...]
-    permission: glutenfreebread.admin
+    permission: glutenfreebread.use
     permission-message: You don't have permission to use this command!
