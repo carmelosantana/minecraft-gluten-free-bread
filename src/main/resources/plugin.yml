@@ -4,7 +4,7 @@ main: com.carmelosantana.glutenfreebread.GlutenFreeBreadPlugin
 description: A Minecraft plugin that adds gluten-free bread variants with unique health benefits
 authors: [Carmelo Santana]
 website: https://xpfarm.org
-api-version: '1.21'
+api-version: '26.3'
 depend: []
 softdepend: []
 
